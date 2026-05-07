@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Meeting Burn Rate — 404</title>
+        <link rel="stylesheet" href="/styles.css" />
+    </head>
+    <body>
+        <div class="wrapper">
+            <div class="site-header">
+                <div class="site-title">
+                    <span class="site-title-prefix">Meeting</span>Burn Rate
+                </div>
+                <div class="site-tagline">
+                    Your meeting. Their time. Everyone's money.
+                </div>
+            </div>
+            <nav class="tabs" aria-label="Calculator mode" data-app="tabs">
+                <a class="tab" href="/">
+                    <span class="tab-icon" aria-hidden="true">🔴</span> Live
+                </a>
+                <a class="tab" href="/manual/">
+                    <span class="tab-icon" aria-hidden="true">🧮</span>
+                    Retro-Regret
+                </a>
+            </nav>
+
+            <main>
+                <div class="card">
+                    <h1><span aria-hidden="true">👻</span> Page Not Found</h1>
+                    <p class="subtitle">It went to a meeting and never came back.</p>
+
+                    <div class="cost-display" style="margin-top: 1.5rem;">
+                        <div class="cost-label">Time Wasted Finding This</div>
+                        <div class="cost-value" id="timeWasted">00:00:00</div>
+                        <div class="timer">and counting</div>
+                    </div>
+
+                    <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.6;">
+                        Whatever you were looking for has been lost to the void —
+                        much like the agenda from your last all-hands.
+                    </p>
+
+                    <a href="/" class="btn btn-start" style="display: block; text-align: center; margin-top: 1.5rem; text-decoration: none;">
+                        ← Get Back to Burning Money
+                    </a>
+                </div>
+            </main>
+        </div>
+
+        <script>
+            (function () {
+                const start = Date.now();
+                const el = document.getElementById("timeWasted");
+
+                function fmt(ms) {
+                    const s = Math.floor(ms / 1000);
+                    const h = Math.floor(s / 3600);
+                    const m = Math.floor((s % 3600) / 60);
+                    const sec = s % 60;
+                    return [h, m, sec]
+                        .map((n) => String(n).padStart(2, "0"))
+                        .join(":");
+                }
+
+                setInterval(function () {
+                    el.textContent = fmt(Date.now() - start);
+                }, 1000);
+            })();
+        </script>
+    </body>
+</html>

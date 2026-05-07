@@ -55,8 +55,8 @@ body {
     background: var(--bg);
     color: var(--text);
     display: flex;
-    justify-content: center;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: center;
     min-height: 100dvh;
     padding: 0;
 }
@@ -70,6 +70,7 @@ body {
 .wrapper {
     width: 100%;
     max-width: 100%;
+    flex: 1;
     filter: drop-shadow(0 10px 15px var(--shadow))
         drop-shadow(0 30px 50px var(--shadow))
         drop-shadow(0 50px 80px var(--shadow));
@@ -79,6 +80,26 @@ body {
     .wrapper {
         max-width: 420px;
     }
+}
+
+/* Site Footer */
+.site-footer {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    padding: 16px 20px 24px;
+    font-size: 0.75rem;
+    color: var(--text-dimmer);
+}
+
+.site-footer a {
+    color: var(--text-dim);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: var(--text-muted);
+    text-decoration: underline;
 }
 
 /* Site Header */
